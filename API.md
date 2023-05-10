@@ -1,0 +1,56 @@
+
+- `ltask` c api
+    - `pack` 序列化打包
+    - `unpack` 序列化解包
+    - `remove` 删除序列化的包
+    - `unpack_remove` 解包并删除
+    - `send_message` 发送消息
+    - `send_message_direct` todo 发送消息
+    - `recv_message` 从调度器拿一条消息
+    - `touch_service`
+    - `message_receipt`
+    - `self` 查询自己地址
+    - `timer_add`
+    - `now` 当前时间戳，第一个返回值单位是秒，第二个是厘秒
+    - `walltime`
+    - `pushlog`
+    - `poplog`
+    - `mem_limit`
+    - `mem_count`
+    - `label` 返回label
+    - `counter` 
+- `ltask` service.lua 二次封装的接口
+    - `ltask.log(...)`
+    - `ltask.post_message(to, ...)`
+    - `ltask.error(addr, session, errobj)`
+    - `ltask.suspend(session, co)`
+    - `ltask.call(address, ...)` 向别的服务请求
+    - `ltask.send(address, ...)` 向别的服务发送消息
+    - `ltask.send_direct(address, ...)`
+    - `ltask.syscall(address, ...)`
+    - `ltask.sleep(ti)` 单位是厘秒
+    - `ltask.timeout(ti, func)` 定时执行，单位也是厘秒
+    - `ltask.wait(token)`
+    - `ltask.multi_wait(token)`
+    - `ltask.wakeup(token, ...)`
+    - `ltask.multi_wakeup(token, ...)`
+    - `ltask.interrupt(token, errobj)`
+    - `ltask.multi_interrupt(token, errobj)`
+    - `ltask.fork(func, ...)`
+    - `ltask.current_session()`
+    - `ltask.no_response()`
+    - `ltask.spawn(name, ...)` 启动一个服务
+    - `ltask.kill(addr)`
+    - `ltask.register(name)`
+    - `ltask.queryservice(name)` 查询一个服务的地址
+    - `ltask.uniqueservice(name, ...)`
+    - `ltask.request(obj)`
+    - `ltask.parallel(task)`
+    - `ltask.quit()`
+    - `ltask.dispatch(handler)`
+    - `ltask.signal_handler(f)	-- root only`
+    - `ltask.post_message(address, session, type, msg, sz)`
+    - `ltask.error(address, session, errobj)`
+    - `ltask.schedule_message()` 从调度器拿一条消息
+    
+ltask除去c函数api以外，在`service/service.lua` 中封装了许多接口。
